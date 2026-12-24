@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GGG",
+  "G G",
+  "SRS"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "S": {
+   "item": "minecraft:stone"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "fernmod:purple_lamp"
+ }
+}

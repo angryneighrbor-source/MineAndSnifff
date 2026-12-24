@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "fernmod:leaf_a"
+  },
+  {
+   "item": "fernmod:leaf_c"
+  },
+  {
+   "item": "fernmod:leaf_c"
+  },
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "minecraft:paper"
+  }
+ ],
+ "result": {
+  "item": "fernmod:tube_c"
+ }
+}

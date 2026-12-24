@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "fernmod:leaf_b"
+  },
+  {
+   "item": "fernmod:leaf_b"
+  }
+ ],
+ "result": {
+  "item": "fernmod:seed_b"
+ }
+}
