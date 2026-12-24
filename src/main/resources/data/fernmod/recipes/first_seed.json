@@ -1,13 +1,15 @@
 {
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  {
-   "item": "minecraft:fern"
-  },
-  {
-   "item": "minecraft:redstone"
-  }
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "FFF",
+  "FFF",
+  "FFF"
  ],
+ "key": {
+  "F": {
+   "item": "minecraft:fern"
+  }
+ },
  "result": {
   "item": "fernmod:seed_a"
  }

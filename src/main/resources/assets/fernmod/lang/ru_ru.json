@@ -15,5 +15,13 @@
  "item.fernmod.tube_b": "Трубочка (ген B)",
  "item.fernmod.seed_c": "Семечко (ген C)",
  "item.fernmod.leaf_c": "Папоротник (ген C)",
- "item.fernmod.tube_c": "Трубочка (ген C)"
+ "item.fernmod.tube_c": "Трубочка (ген C)",
+ "effect.fernmod.controls": "Путаница управления",
+ "effect.fernmod.colors": "Другие цвета",
+ "effect.fernmod.swing": "Камера вперёд-назад",
+ "effect.fernmod.faraway": "Камера улетела",
+ "effect.fernmod.spin": "Крутящийся экран",
+ "effect.fernmod.zoom": "Близко-далеко",
+ "effect.fernmod.shake": "Тряска",
+ "fernmod.got": "Эффект: %s, уровень %s"
 }

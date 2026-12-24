@@ -1,7 +1,16 @@
 {
  "variants": {
-  "": {
-   "model": "fernmod:block/purple_lamp"
+  "hanging=false,lit=false": {
+   "model": "fernmod:block/lamp_false_false"
+  },
+  "hanging=true,lit=false": {
+   "model": "fernmod:block/lamp_false_true"
+  },
+  "hanging=false,lit=true": {
+   "model": "fernmod:block/lamp_true_false"
+  },
+  "hanging=true,lit=true": {
+   "model": "fernmod:block/lamp_true_true"
   }
  }
 }

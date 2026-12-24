@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "fernmod:item/seed_b"
+  "layer0": "minecraft:item/beetroot_seeds"
  }
 }

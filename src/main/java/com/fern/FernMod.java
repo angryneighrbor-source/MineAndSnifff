@@ -21,9 +21,10 @@ public class FernMod {
     static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
     public static final RegistryObject<Block> LAMP = BLOCKS.register("purple_lamp",
-            () -> new Block(BlockBehaviour.Properties.of().strength(1f).lightLevel(s -> 15)));
+            () -> new LampBlock(BlockBehaviour.Properties.of().strength(1f).noOcclusion()
+                    .lightLevel(s -> s.getValue(LampBlock.LIT) ? 15 : 0)));
     public static final RegistryObject<Block> HEATER = BLOCKS.register("heater",
-            () -> new Block(BlockBehaviour.Properties.of().strength(2f).lightLevel(s -> 7)));
+            () -> new HeaterBlock(BlockBehaviour.Properties.of().strength(2f).noOcclusion()));
     public static final RegistryObject<Block> FERN = BLOCKS.register("magic_fern",
             () -> new FernBlock(BlockBehaviour.Properties.of().noCollission().instabreak().noLootTable().randomTicks()));
 
@@ -47,10 +48,16 @@ public class FernMod {
         }
     }
 
-    public static final RegistryObject<MobEffect> DIZZY = EFFECTS.register("dizzy", DizzyEffect::new);
+    static final String[] FX = {"controls", "colors", "swing", "faraway", "spin", "zoom", "shake"};
+    @SuppressWarnings("unchecked")
+    public static final RegistryObject<MobEffect>[] EFFECT = new RegistryObject[FX.length];
 
-    static class DizzyEffect extends MobEffect {
-        DizzyEffect() { super(MobEffectCategory.NEUTRAL, 0xAA44FF); }
+    static {
+        for (int i = 0; i < FX.length; i++) EFFECT[i] = EFFECTS.register(FX[i], FernEffect::new);
+    }
+
+    static class FernEffect extends MobEffect {
+        FernEffect() { super(MobEffectCategory.NEUTRAL, 0xAA44FF); }
     }
 
     static {

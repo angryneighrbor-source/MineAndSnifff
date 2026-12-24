@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "fernmod:block/magic_fern"
+   "model": "minecraft:block/fern"
   }
  }
 }

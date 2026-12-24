@@ -42,7 +42,8 @@ public class FernBlock extends BushBlock {
 
     private static boolean near(Level level, BlockPos pos, Block block) {
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-4, -2, -4), pos.offset(4, 4, 4))) {
-            if (level.getBlockState(p).is(block)) return true;
+            BlockState s = level.getBlockState(p);
+            if (s.is(block) && (!s.hasProperty(LampBlock.LIT) || s.getValue(LampBlock.LIT))) return true;
         }
         return false;
     }

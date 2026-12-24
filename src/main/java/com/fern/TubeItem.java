@@ -1,5 +1,6 @@
 package com.fern;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -24,12 +25,17 @@ public class TubeItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide) {
-            int power = gene == 1 ? 0 : 1;            // A и C сильнее
-            int time = gene == 0 ? 400 : 1200;        // B и C дольше
-            MobEffectInstance old = player.getEffect(FernMod.DIZZY.get());
-            int stacked = old == null ? power : Math.min(5, old.getAmplifier() + 1);
-            player.addEffect(new MobEffectInstance(FernMod.DIZZY.get(), time, stacked));
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, time, power));
+            int time = gene == 0 ? 600 : 1200;        // B и C дольше
+            // A и C: иногда сразу два эффекта
+            int count = gene != 1 && level.random.nextInt(100) < 35 ? 2 : 1;
+            for (int i = 0; i < count; i++) {
+                var type = FernMod.EFFECT[level.random.nextInt(FernMod.EFFECT.length)].get();
+                MobEffectInstance old = player.getEffect(type);
+                int tier = old == null ? 0 : Math.min(2, old.getAmplifier() + 1);
+                player.addEffect(new MobEffectInstance(type, time, tier));
+                player.displayClientMessage(Component.translatable("fernmod.got",
+                        Component.translatable(type.getDescriptionId()), tier + 1), false);
+            }
 
             long now = level.getGameTime();
             long[] used = Arrays.stream(player.getPersistentData().getLongArray("fernUses"))
