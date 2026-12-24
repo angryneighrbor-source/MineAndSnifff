@@ -1,0 +1,80 @@
+{
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "cross": "minecraft:block/fern",
+  "particle": "minecraft:block/fern"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    8
+   ],
+   "to": [
+    14,
+    11,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#cross",
+     "tintindex": 0,
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#cross",
+     "tintindex": 0,
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    2
+   ],
+   "to": [
+    8,
+    11,
+    14
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "texture": "#cross",
+     "tintindex": 0,
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#cross",
+     "tintindex": 0,
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

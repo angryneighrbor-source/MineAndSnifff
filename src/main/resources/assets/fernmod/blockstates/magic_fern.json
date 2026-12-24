@@ -1,7 +1,16 @@
 {
  "variants": {
-  "": {
-   "model": "minecraft:block/fern"
+  "age=0": {
+   "model": "fernmod:block/fern_0"
+  },
+  "age=1": {
+   "model": "fernmod:block/fern_1"
+  },
+  "age=2": {
+   "model": "fernmod:block/fern_2"
+  },
+  "age=3": {
+   "model": "fernmod:block/fern_3"
   }
  }
 }

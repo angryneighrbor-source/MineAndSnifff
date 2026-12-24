@@ -23,14 +23,21 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = FernMod.ID, value = Dist.CLIENT)
 public class Client {
-    static final KeyMapping INFO = new KeyMapping("key.fernmod.info", InputConstants.KEY_G, "itemGroup.fernmod");
 
-    @Mod.EventBusSubscriber(modid = FernMod.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static class Keys {
-        @SubscribeEvent
-        public static void keys(RegisterKeyMappingsEvent e) {
-            e.register(INFO);
-        }
+    // Q на папоротнике показывает гены и не выбрасывает предмет
+    @SubscribeEvent
+    public static void info(TickEvent.ClientTickEvent e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (e.phase != TickEvent.Phase.START || mc.player == null || mc.level == null || mc.screen != null) return;
+        if (!(mc.hitResult instanceof BlockHitResult hit)) return;
+        BlockState s = mc.level.getBlockState(hit.getBlockPos());
+        if (!s.is(FernMod.FERN.get())) return;
+        boolean pressed = false;
+        while (mc.options.keyDrop.consumeClick()) pressed = true;
+        if (!pressed) return;
+        String gene = new String[]{"A", "B", "C"}[s.getValue(FernBlock.GENE)];
+        mc.player.displayClientMessage(Component.translatable("fernmod.info",
+                gene, s.getValue(FernBlock.GEN), s.getValue(FernBlock.AGE)), false);
     }
 
     static int tier(int fx) {
@@ -54,14 +61,6 @@ public class Client {
             mc.gameRenderer.shutdownEffect();
         }
         shader = t;
-        while (INFO.consumeClick()) {
-            if (!(mc.hitResult instanceof BlockHitResult hit)) continue;
-            BlockState s = mc.level.getBlockState(hit.getBlockPos());
-            if (!s.is(FernMod.FERN.get())) continue;
-            String gene = new String[]{"A", "B", "C"}[s.getValue(FernBlock.GENE)];
-            mc.player.displayClientMessage(Component.translatable("fernmod.info",
-                    gene, s.getValue(FernBlock.GEN), s.getValue(FernBlock.AGE)), true);
-        }
     }
 
     static List<Method> movers;
