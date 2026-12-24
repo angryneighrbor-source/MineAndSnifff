@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "fernmod:block/heater",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "fernmod:block/heater",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "fernmod:block/heater",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "fernmod:block/heater",
+   "y": 270
+  }
+ }
+}
