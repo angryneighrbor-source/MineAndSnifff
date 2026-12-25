@@ -172,7 +172,7 @@ public class Dealer {
 
     static BlockPos outdoorFern(ServerLevel level, BlockPos c) {
         for (BlockPos p : BlockPos.betweenClosed(c.offset(-12, -4, -12), c.offset(12, 4, 12))) {
-            if (level.getBlockState(p).is(FernMod.FERN.get()) && level.canSeeSky(p)) return p.immutable();
+            if (level.getBlockState(p).is(FernMod.FERN.get()) && !FernBlock.enclosed(level, p)) return p.immutable();
         }
         return null;
     }
@@ -183,23 +183,34 @@ public class Dealer {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
         ServerLevel level = p.serverLevel();
         var data = p.getPersistentData();
+        // посажено не в подвале: через 20 секунд точно
         BlockPos fern = outdoorFern(level, p.blockPosition());
-        if (fern == null && !(level.canSeeSky(p.blockPosition().above()) && carries(p))) {
+        if (fern == null) {
             data.remove("fernSeen");
-            return;
+        } else {
+            int seen = data.getInt("fernSeen") + 1;
+            data.putInt("fernSeen", seen);
+            if (seen == 1) p.sendSystemMessage(Component.literal("Твой куст заметили! Полиция будет через 20 секунд!"));
+            if (seen >= 20) {
+                data.remove("fernSeen");
+                police(level, fern, p);
+                return;
+            }
         }
-        int seen = data.getInt("fernSeen") + 1;
-        data.putInt("fernSeen", seen);
-        if (seen == 1) p.sendSystemMessage(Component.literal("Тебя заметили! Полиция будет через 10 секунд!"));
-        if (seen >= 10) {
-            data.remove("fernSeen");
-            police(level, fern != null ? fern : p.blockPosition(), p);
+        // носишь с собой по улице: каждые 30 секунд шанс 20%
+        if (level.canSeeSky(p.blockPosition().above()) && carries(p)) {
+            int time = data.getInt("fernCarry") + 1;
+            if (time >= 30) {
+                time = 0;
+                if (level.random.nextInt(100) < 20) police(level, p.blockPosition(), p);
+            }
+            data.putInt("fernCarry", time);
         }
     }
 
     @SubscribeEvent
     public static void hello(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
-        e.getEntity().sendSystemMessage(Component.literal("FernMod 1.6 загружен"));
+        e.getEntity().sendSystemMessage(Component.literal("FernMod 1.8 загружен"));
     }
 
     // случайные товары: меняются раз в 5 минут
@@ -276,7 +287,7 @@ public class Dealer {
             if (cop != null) cop.getPersistentData().putInt("fernLife", 200);
         }
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-16, -4, -16), pos.offset(16, 4, 16))) {
-            if (level.getBlockState(p).is(FernMod.FERN.get()) && level.canSeeSky(p)) level.removeBlock(p, false);
+            if (level.getBlockState(p).is(FernMod.FERN.get()) && !FernBlock.enclosed(level, p)) level.removeBlock(p, false);
         }
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack s = player.getInventory().getItem(i);

@@ -3,6 +3,6 @@ loaderVersion="[47,)"
 license="MIT"
 [[mods]]
 modId="fernmod"
-version="1.6"
+version="1.8"
 displayName="Magic Fern"
 description="Magic ferns"
